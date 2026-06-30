@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💌 Dành Cho Em</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Quicksand:wght@300;400;500;600&family=Great+Vibes&display=swap');
+:root {
+  --ink: #2a0a18; --rose: #c8415a; --blush: #f7d6df;
+  --petal: #fdeef2; --sage: #8a6e72; --deep: #7a1c35;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #ffe0ec 0%, #ffc2d4 40%, #ffb3c6 100%);
+  min-height: 100vh; color: var(--ink); overflow-x: hidden;
+}
+.petal-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.petal { position: absolute; opacity: 0; animation: petalFall linear infinite; top: -40px; }
+@keyframes petalFall {
+  0% { transform: translateY(-60px) rotate(0deg) scale(0.7); opacity: 0; }
+  8% { opacity: 0.5; } 92% { opacity: 0.2; }
+  100% { transform: translateY(110vh) rotate(360deg) scale(1.1); opacity: 0; }
+}
+.flower-burst {
+  position: fixed; pointer-events: none; z-index: 9999; font-size: 1.5rem;
+  animation: flowerBloom 0.85s ease forwards; transform-origin: center;
+}
+@keyframes flowerBloom {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  40% { transform: scale(1.5) rotate(15deg); opacity: 1; }
+  100% { transform: scale(0.4) rotate(40deg) translateY(-36px); opacity: 0; }
+}
+.sparkle-el {
+  position: fixed; pointer-events: none; z-index: 9999; font-size: 1.1rem;
+  animation: sparkleOut 0.65s ease forwards;
+}
+@keyframes sparkleOut {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0.1); opacity: 0; }
+}
+.react-float {
+  position: fixed; pointer-events: none; z-index: 9998; font-size: 2rem;
+  animation: reactFloat 1.5s ease forwards;
+}
+@keyframes reactFloat {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  30% { transform: translateY(-30px) scale(1.3); opacity: 1; }
+  100% { transform: translateY(-120px) scale(0.8); opacity: 0; }
+}
+
+/* ── LOCK SCREEN ── */
+#lock-screen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #1a0610 0%, #3d0c22 50%, #1a0610 100%);
+  padding: 24px; transition: opacity 0.6s, transform 0.6s;
+}
+.lock-stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle ease-in-out infinite; }
+@keyframes twinkle {
+  0%,100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.5); }
+}
+.lock-seal { font-size: 4rem; margin-bottom: 8px; filter: drop-shadow(0 0 24px rgba(200,65,90,0.6)); animation: sealPulse 2s ease-in-out infinite; }
+@keyframes sealPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.lock-title { font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: #f7d6df; text-align: center; margin-bottom: 4px; }
+.lock-sub { font-size: 0.78rem; color: #a07080; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin-bottom: 36px; }
+.pin-display { display: flex; gap: 14px; margin-bottom: 28px; }
+.pin-dot { width: 18px; height: 18px; border: 2px solid #c8415a; border-radius: 50%; transition: background 0.2s, transform 0.15s; }
+.pin-dot.filled { background: #c8415a; transform: scale(1.15); box-shadow: 0 0 12px rgba(200,65,90,0.7); }
+.pin-dot.wrong { background: #ff4444 !important; border-color: #ff4444; animation: shakeX 0.3s ease; }
+@keyframes shakeX {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  60% { transform: translateX(5px); }
+}
+.numpad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; justify-content: center; margin-bottom: 20px; }
+.num-btn {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1.5px solid rgba(200,65,90,0.35); background: rgba(255,255,255,0.05);
+  color: #f7d6df; font-size: 1.3rem; font-family: 'Quicksand', sans-serif; font-weight: 600;
+  cursor: pointer; transition: background 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent;
+}
+.num-btn:hover { background: rgba(200,65,90,0.2); transform: scale(1.05); }
+.num-btn:active { transform: scale(0.93); background: rgba(200,65,90,0.4); }
+.num-btn.empty { pointer-events: none; background: transparent; border: none; }
+.lock-hint-link { font-size: 0.78rem; color: #906070; text-decoration: underline; cursor: pointer; text-align: center; margin-top: 4px; }
+
+/* ── SCRATCH ── */
+#scratch-modal {
+  display: none; position: fixed; inset: 0; z-index: 1100;
+  background: rgba(10,0,6,0.85); align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+#scratch-modal.open { display: flex; }
+.scratch-box {
+  background: #fdf7f0; border-radius: 24px; padding: 28px 24px 24px;
+  max-width: 320px; width: 90%; text-align: center;
+  animation: popUp 0.35s cubic-bezier(.4,0,.2,1); position: relative;
+}
+@keyframes popUp { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.scratch-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--deep); margin-bottom: 6px; }
+.scratch-sub { font-size: 0.78rem; color: var(--sage); margin-bottom: 18px; }
+.scratch-wrap { position: relative; width: 220px; height: 72px; margin: 0 auto 18px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+#scratch-canvas { position: absolute; inset: 0; cursor: crosshair; z-index: 2; border-radius: 12px; }
+.scratch-reveal {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #fff0f5, #fdeef2); font-size: 2.2rem; font-weight: 700;
+  color: var(--deep); letter-spacing: 16px; padding-left: 16px;
+  font-family: 'Cormorant Garamond', serif;
+}
+.scratch-close { background: transparent; border: 1.5px solid var(--blush); border-radius: 10px; padding: 8px 20px; font-size: 0.85rem; color: var(--sage); cursor: pointer; font-family: 'Quicksand', sans-serif; }
+
+/* ── MAIN ── */
+#main-content { display: none; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; position: relative; }
+.hero-eyebrow { font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--rose); margin-bottom: 16px; font-weight: 500; }
+.hero-name { font-family: 'Great Vibes', cursive; font-size: clamp(3.2rem,12vw,6rem); color: var(--deep); line-height: 1; margin-bottom: 12px; text-shadow: 0 2px 24px rgba(122,28,53,0.15); }
+.hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: #8a4060; max-width: 280px; line-height: 1.6; margin-bottom: 40px; }
+.hero-scroll { font-size: 1.4rem; animation: bounce 2s ease-in-out infinite; color: var(--rose); opacity: 0.6; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.section { padding: 60px 20px; max-width: 480px; margin: 0 auto; position: relative; z-index: 1; }
+.section-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 6px; }
+.section-heading { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--deep); margin-bottom: 24px; font-weight: 400; }
+.divider { text-align: center; padding: 16px 0; opacity: 0.3; font-size: 1.1rem; position: relative; z-index: 1; }
+.reveal-section-item { opacity: 0; transform: translateY(40px); transition: opacity 0.75s cubic-bezier(.4,0,.2,1), transform 0.75s cubic-bezier(.4,0,.2,1); }
+.reveal-section-item.visible { opacity: 1; transform: translateY(0); }
+.reveal-section-item.exit-up { opacity: 0 !important; transform: translateY(-40px) !important; transition: opacity 0.5s cubic-bezier(.4,0,.2,1), transform 0.5s cubic-bezier(.4,0,.2,1) !important; }
+.envelope-fly-wrap { opacity: 0; transform: translateX(120px) rotate(6deg) scale(0.9); transition: opacity 1.1s cubic-bezier(.22,1,.36,1), transform 1.1s cubic-bezier(.22,1,.36,1); }
+.envelope-fly-wrap.fly-in { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+.envelope-fly-wrap.exit-up { opacity: 0 !important; transform: translateX(60px) rotate(4deg) scale(0.9) !important; transition: opacity 0.5s, transform 0.5s !important; }
+.album-fly-wrap { opacity: 0; transform: translateX(-120px) rotate(-6deg) scale(0.9); transition: opacity 1.1s cubic-bezier(.22,1,.36,1), transform 1.1s cubic-bezier(.22,1,.36,1); }
+.album-fly-wrap.fly-in { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+.album-fly-wrap.exit-up { opacity: 0 !important; transform: translateX(-60px) rotate(-4deg) scale(0.9) !important; transition: opacity 0.5s, transform 0.5s !important; }
+.promise-item { opacity: 0; transform: translateY(24px); transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1), background 0.2s; }
+.promise-item.item-visible { opacity: 1; transform: translateY(0); }
+.promise-item.exit-up { opacity: 0 !important; transform: translateY(-20px) !important; transition: opacity 0.35s, transform 0.35s !important; }
+.reason-item { opacity: 0; transform: translateX(-36px); transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1); }
+.reason-item.item-visible { opacity: 1; transform: translateX(0); }
+.reason-item.exit-up { opacity: 0 !important; transform: translateX(30px) !important; transition: opacity 0.35s, transform 0.35s !important; }
+.typewriter::after { content: '|'; animation: blink 0.8s step-end infinite; color: var(--rose); }
+.typewriter.done::after { display: none; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── ENVELOPE ── */
+.envelope-btn { width: 100%; cursor: pointer; border: none; background: transparent; padding: 0; display: block; transition: transform 0.2s; }
+.envelope-btn:hover { transform: translateY(-3px); }
+@keyframes envShake {
+  0%,100% { transform: translateY(-3px) rotate(0deg); }
+  15% { transform: translateY(-5px) rotate(-2deg); }
+  30% { transform: translateY(-5px) rotate(2deg); }
+  45% { transform: translateY(-5px) rotate(-1.5deg); }
+  60% { transform: translateY(-5px) rotate(1.5deg); }
+}
+.envelope-btn.shaking { animation: envShake 0.5s ease; }
+.env-svg-wrap { position: relative; width: 100%; border-radius: 20px; overflow: visible; box-shadow: 0 12px 48px rgba(200,65,90,0.18), 0 2px 8px rgba(0,0,0,0.08); background: #fdf0f4; }
+.env-svg-wrap svg.env-shape { display: block; width: 100%; height: auto; }
+.env-flap-el { transform-origin: 50% 0%; transition: transform 0.55s cubic-bezier(.4,0,.2,1); }
+.env-svg-wrap.opening .env-flap-el { transform: rotateX(180deg); }
+.env-letter-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0); font-size: 3rem; transition: transform 0.45s 0.3s cubic-bezier(.4,0,.2,1), top 0.5s 0.3s cubic-bezier(.4,0,.2,1); pointer-events: none; z-index: 10; }
+.env-svg-wrap.opening .env-letter-icon { transform: translate(-50%,-200%) scale(1.4); }
+.env-content-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; gap: 6px; }
+.env-seal-badge { width: 48px; height: 48px; background: var(--rose); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 4px 14px rgba(200,65,90,0.5); margin-bottom: 6px; flex-shrink: 0; transition: transform 0.4s, opacity 0.3s; }
+.env-svg-wrap.opening .env-seal-badge { transform: scale(0); opacity: 0; }
+.env-to-label { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); opacity: 0.8; }
+.env-recipient { font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--deep); line-height: 1.2; text-align: center; }
+.env-cta { font-size: 0.8rem; color: var(--sage); font-style: italic; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* ── LETTER MODAL ── */
+#letter-modal { display: none; position: fixed; inset: 0; z-index: 600; background: rgba(30,0,15,0.7); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
+#letter-modal.open { display: flex; }
+.letter-modal-inner { background: #fffdf9; border-radius: 4px 4px 16px 16px; width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto; box-shadow: 0 32px 80px rgba(0,0,0,0.35); animation: letterFlyIn 0.55s cubic-bezier(.4,0,.2,1); position: relative; }
+@keyframes letterFlyIn {
+  from { transform: scale(0.7) translateY(-60px) rotate(-3deg); opacity: 0; }
+  60% { transform: scale(1.03) translateY(4px) rotate(0.5deg); opacity: 1; }
+  to { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+}
+.letter-modal-seal { width: 100%; padding: 16px; text-align: center; background: linear-gradient(160deg,#f0c4d4,#e8b4c5); position: relative; display: flex; align-items: center; justify-content: center; }
+.letter-modal-seal-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: var(--rose); border-radius: 50%; font-size: 1.3rem; box-shadow: 0 4px 16px rgba(200,65,90,0.5); }
+.letter-close-btn { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.5); border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 0.9rem; cursor: pointer; color: var(--deep); display: flex; align-items: center; justify-content: center; }
+.letter-modal-body { padding: 28px 24px 32px; }
+.letter-date { font-size: 0.75rem; color: #bca0b0; text-align: right; margin-bottom: 16px; letter-spacing: 1px; }
+.letter-content-area { background-image: repeating-linear-gradient(transparent, transparent 27px, #f0e4e8 28px); padding: 4px 2px 8px; min-height: 180px; }
+.letter-content-text { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; font-style: italic; line-height: 29px; color: var(--ink); white-space: pre-wrap; }
+.letter-sig-area { display: flex; justify-content: flex-end; margin-top: 20px; padding-right: 8px; }
+.letter-sig-text { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--rose); }
+.letter-char { display: inline; opacity: 0; animation: charFadeIn 0.04s forwards; }
+@keyframes charFadeIn { to { opacity: 1; } }
+
+/* ── ALBUM ── */
+.album-cover {
+  background: linear-gradient(135deg, #2a0a18 0%, #7a1c35 50%, #3d0c22 100%);
+  border-radius: 20px; padding: 32px 24px; text-align: center; cursor: pointer;
+  box-shadow: 0 16px 64px rgba(122,28,53,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
+}
+.album-cover::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0, transparent 10px, rgba(255,255,255,0.015) 10px, rgba(255,255,255,0.015) 20px); }
+.album-cover:hover { transform: translateY(-4px) rotate(-0.5deg); }
+.album-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+.album-title { font-family: 'Great Vibes', cursive; font-size: 2rem; color: #f7d6df; margin-bottom: 6px; }
+.album-sub { font-size: 0.75rem; color: #a07080; letter-spacing: 2px; text-transform: uppercase; }
+.album-badge { position: absolute; top: 16px; right: 16px; background: var(--rose); color: #fff; border-radius: 99px; padding: 4px 10px; font-size: 0.72rem; font-weight: 600; }
+
+/* ── PHOTO MODAL ── */
+#photo-modal { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(15,0,8,0.95); flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+#photo-modal.open { display: flex; }
+.photo-modal-header { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; z-index: 10; background: linear-gradient(to bottom, rgba(15,0,8,0.😎, transparent); }
+.photo-modal-title { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: #f7d6df; }
+.photo-modal-close { background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 38px; height: 38px; color: #f7d6df; font-size: 1rem; cursor: pointer; }
+#orbital-wrap { position: relative; width: 100vw; height: 100vh; display: block; overflow: hidden; }
+.orbital-photo { position: absolute; border-radius: 50%; overflow: hidden; cursor: pointer; border: 3px solid rgba(255,255,255,0.15); background: #2a0a18; user-select: none; opacity: 0; transition: opacity 0.6s ease; }
+.orbital-photo.photo-shown { opacity: 1; }
+.orbital-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.orbital-photo.center-photo { border-color: rgba(200,65,90,0.8); box-shadow: 0 0 0 3px rgba(200,65,90,0.4), 0 16px 60px rgba(200,65,90,0.35); z-index: 50 !important; }
+.orbital-photo-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: linear-gradient(135deg, #2a0a18, #5a1528); }
+.orbital-photo-placeholder .ph-icon { font-size: 1.6rem; }
+.orbital-photo-placeholder .ph-label { font-size: 0.55rem; color: #a07080; text-align: center; padding: 0 4px; }
+.orbital-hint { position: absolute; bottom: 70px; left: 0; right: 0; text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; pointer-events: none; }
+#reaction-bar { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; justify-content: center; gap: 12px; z-index: 20; }
+.react-btn { background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 1.3rem; cursor: pointer; transition: transform 0.2s, background 0.2s; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
+.react-btn:hover, .react-btn:active { background: rgba(255,255,255,0.25); transform: scale(1.25); }
+
+/* ── FULLSCREEN ── */
+#photo-fullscreen { display: none; position: fixed; inset: 0; z-index: 700; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; flex-direction: column; }
+#photo-fullscreen.open { display: flex; }
+#fs-img { max-width: 96vw; max-height: 74vh; object-fit: contain; border-radius: 8px; box-shadow: 0 8px 48px rgba(0,0,0,0.6); }
+.fs-nav { display: flex; gap: 20px; margin-top: 16px; align-items: center; }
+.fs-btn { background: rgba(255,255,255,0.12); border: none; border-radius: 50%; width: 48px; height: 48px; color: #fff; font-size: 1.2rem; cursor: pointer; }
+.fs-btn:hover { background: rgba(200,65,90,0.5); }
+.fs-counter { color: rgba(255,255,255,0.5); font-size: 0.82rem; min-width: 60px; text-align: center; }
+.fs-close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 42px; height: 42px; color: #fff; font-size: 1.1rem; cursor: pointer; }
+#fs-reaction-bar { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; z-index: 10; }
+
+/* ── REASONS / PROMISES ── */
+.reasons-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.reason-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.82); border-radius: 16px; padding: 14px 16px; border: 1px solid rgba(200,65,90,0.1); font-size: 0.9rem; line-height: 1.5; box-shadow: 0 2px 12px rgba(200,65,90,0.07); }
+.reason-num { background: var(--rose); color: #fff; border-radius: 50%; width: 26px; height: 26px; min-width: 26px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; }
+.meter-track { background: rgba(255,255,255,0.6); border-radius: 99px; height: 20px; overflow: hidden; margin: 12px 0 6px; box-shadow: 0 2px 6px rgba(200,65,90,0.1); }
+.meter-bar { height: 100%; background: linear-gradient(90deg, #e8748a, var(--rose), var(--deep)); border-radius: 99px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.68rem; font-weight: 700; color: #fff; transition: width 1.4s cubic-bezier(.4,0,.2,1); min-width: 48px; width: 0; }
+.promises-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.promise-item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 14px; background: rgba(255,255,255,0.82); border: 1px solid transparent; font-size: 0.88rem; color: var(--ink); cursor: pointer; text-align: left; width: 100%; font-family: 'Quicksand', sans-serif; box-shadow: 0 2px 12px rgba(200,65,90,0.07); }
+.promise-item:hover { background: rgba(255,255,255,0.96); }
+.promise-item.checked { border-color: rgba(200,65,90,0.25); }
+.promise-icon { font-size: 1.1rem; transition: transform 0.3s; }
+.promise-item.checked .promise-icon { transform: scale(1.25) rotate(8deg); }
+
+/* ── REVEAL ── */
+.reveal-bottom { text-align: center; padding: 40px 20px 100px; position: relative; z-index: 1; }
+.reveal-btn { display: inline-block; background: linear-gradient(135deg, #e8748a, var(--rose), var(--deep)); color: #fff; border: none; border-radius: 99px; padding: 18px 44px; font-family: 'Great Vibes', cursive; font-size: 1.5rem; cursor: pointer; box-shadow: 0 8px 32px rgba(200,65,90,0.35); transition: transform 0.15s, box-shadow 0.15s; }
+.reveal-btn:hover { transform: translateY(-3px) scale(1.03); }
+.surprise-text { display: none; margin-top: 24px; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; color: var(--deep); line-height: 1.7; animation: popIn 0.4s cubic-bezier(.4,0,.2,1); white-space: pre-wrap; }
+.surprise-text.show { display: block; }
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── ADMIN ── */
+#admin-toggle { position: fixed; bottom: 20px; right: 20px; z-index: 200; background: rgba(255,255,255,0.88); border: 1.5px solid #f0d0dc; border-radius: 50%; width: 46px; height: 46px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: transform 0.2s; }
+#admin-toggle:hover { transform: rotate(25deg) scale(1.08); }
+#admin-overlay { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(10,0,6,0.5); backdrop-filter: blur(6px); align-items: flex-end; justify-content: center; }
+#admin-overlay.open { display: flex; }
+.admin-sheet { background: #fff; border-radius: 28px 28px 0 0; width: 100%; max-width: 480px; padding: 20px 20px 48px; max-height: 92vh; overflow-y: auto; position: relative; animation: sheetUp 0.3s cubic-bezier(.4,0,.2,1); }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-handle { width: 36px; height: 4px; background: #e8d0d8; border-radius: 99px; margin: 0 auto 18px; }
+.sheet-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--deep); margin-bottom: 2px; }
+.sheet-sub { font-size: 0.75rem; color: var(--sage); margin-bottom: 16px; }
+.field-label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--rose); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; margin-top: 16px; }
+.field-input, .field-textarea { width: 100%; border: 1.5px solid #f0d8e0; border-radius: 12px; padding: 10px 14px; font-size: 0.88rem; font-family: 'Quicksand', sans-serif; color: var(--ink); background: #fdf7f9; outline: none; transition: border-color 0.2s; resize: vertical; }
+.field-input:focus, .field-textarea:focus { border-color: var(--rose); }
+.list-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.list-row .field-input { margin: 0; }
+.del-row { background: #fdeef2; border: none; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 1rem; flex-shrink: 0; }
+.add-row-btn { background: transparent; border: 1.5px dashed #f0c4d4; border-radius: 10px; padding: 8px; font-size: 0.8rem; color: var(--rose); cursor: pointer; width: 100%; margin-top: 2px; font-family: 'Quicksand', sans-serif; }
+.save-btn { width: 100%; margin-top: 20px; background: linear-gradient(135deg, #e8748a, var(--rose)); color: #fff; border: none; border-radius: 14px; padding: 15px; font-family: 'Great Vibes', cursive; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(200,65,90,0.28); transition: transform 0.15s; }
+.save-btn:hover { transform: scale(1.02); }
+.sheet-close-btn { position: absolute; top: 20px; right: 20px; background: #fdeef2; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1rem; cursor: pointer; color: var(--rose); }
+.admin-sep { margin: 18px 0 0; border: none; border-top: 1.5px dashed #f0d0dc; }
+.song-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; background: #fdf7f9; border-radius: 10px; padding: 8px 10px; }
+.song-row span { flex: 1; font-size: 0.8rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.song-del { background: #fdeef2; border: none; border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 0.9rem; flex-shrink: 0; }
+.add-song-label { display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1.5px dashed #f0c4d4; border-radius: 10px; padding: 10px; font-size: 0.82rem; color: var(--rose); cursor: pointer; width: 100%; margin-top: 4px; font-family: 'Quicksand', sans-serif; }
+#save-indicator { position: fixed; bottom: 76px; right: 16px; z-index: 9000; background: rgba(122,28,53,0.92); color: #fff; border-radius: 12px; padding: 8px 16px; font-size: 0.78rem; font-family: 'Quicksand', sans-serif; pointer-events: none; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+#save-indicator.show { opacity: 1; }
+#storage-warning { display: none; background: #fff3cd; border: 1px solid #ffc107; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 0.78rem; color: #856404; line-height: 1.5; }
+</style>
+<!-- Cấu hình Font và Style của bạn ở đây... -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+<div class="petal-layer" id="petalLayer"></div>
+<div id="save-indicator">💾 Đã lưu!</div>
+
+<!-- LOCK -->
+<div id="lock-screen">
+  <div class="lock-stars" id="lockStars"></div>
+  <div class="lock-seal">💌</div>
+  <div class="lock-title">Dành Riêng Cho Em</div>
+  <div class="lock-sub">Nhập mã bí mật để mở</div>
+  <div class="pin-display" id="pinDisplay">
+    <div class="pin-dot" id="dot0"></div>
+    <div class="pin-dot" id="dot1"></div>
+    <div class="pin-dot" id="dot2"></div>
+    <div class="pin-dot" id="dot3"></div>
+  </div>
+  <div class="numpad">
+    <button class="num-btn" data-n="1">1</button>
+    <button class="num-btn" data-n="2">2</button>
+    <button class="num-btn" data-n="3">3</button>
+    <button class="num-btn" data-n="4">4</button>
+    <button class="num-btn" data-n="5">5</button>
+    <button class="num-btn" data-n="6">6</button>
+    <button class="num-btn" data-n="7">7</button>
+    <button class="num-btn" data-n="8">8</button>
+    <button class="num-btn" data-n="9">9</button>
+    <button class="num-btn empty"></button>
+    <button class="num-btn" data-n="0">0</button>
+    <button class="num-btn" id="delBtn">⌫</button>
+  </div>
+  <div class="lock-hint-link" id="hintLink">🪄 Quên mật khẩu? Cào để xem gợi ý</div>
+</div>
+
+<!-- SCRATCH -->
+<div id="scratch-modal">
+  <div class="scratch-box">
+    <div class="scratch-title">🎟 Thẻ Bí Mật</div>
+    <div class="scratch-sub">Cào lớp phủ để xem mật khẩu của em</div>
+    <div class="scratch-wrap">
+      <canvas id="scratch-canvas" width="220" height="72"></canvas>
+      <div class="scratch-reveal" id="scratch-reveal">——</div>
+    </div>
+    <button class="scratch-close" id="scratchCloseBtn">Đóng lại</button>
+  </div>
+</div>
+
+<audio id="bg-audio" loop style="display:none"></audio>
+
+<!-- MAIN -->
+<div id="main-content">
+  <div class="hero">
+    <div class="hero-eyebrow">Dành riêng cho</div>
+    <div class="hero-name" id="heroName">Em Yêu</div>
+    <div class="hero-tagline" id="heroTagline">Mỗi ngày bên em là một ngày anh thêm yêu cuộc sống này</div>
+    <div class="hero-scroll">↓</div>
+  </div>
+
+  <div class="section reveal-section-item">
+    <div class="section-label">Từ Trái Tim Anh</div>
+    <div class="section-heading typewriter" id="headingLetter">Thư Tình</div>
+    <div class="envelope-fly-wrap" id="envelopeFlyWrap">
+      <button class="envelope-btn" id="envelopeBtn">
+        <div class="env-svg-wrap" id="envWrap">
+          <svg class="env-shape" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="240" rx="20" ry="20" fill="#fdf0f4"/>
+            <polygon points="0,240 200,145 400,240" fill="rgba(240,180,200,0.3)"/>
+            <line x1="0" y1="240" x2="200" y2="145" stroke="rgba(210,150,175,0.35)" stroke-width="1"/>
+            <line x1="400" y1="240" x2="200" y2="145" stroke="rgba(210,150,175,0.35)" stroke-width="1"/>
+            <polygon class="env-flap-el" points="0,0 400,0 200,115" fill="#f0b8cc"/>
+            <polygon points="0,0 400,0 200,115" fill="url(#fg)" opacity="0.4"/>
+            <line x1="0" y1="0" x2="200" y2="115" stroke="rgba(200,100,140,0.25)" stroke-width="1"/>
+            <line x1="400" y1="0" x2="200" y2="115" stroke="rgba(200,100,140,0.25)" stroke-width="1"/>
+            <rect x="8" y="8" width="384" height="224" rx="16" ry="16" fill="none" stroke="rgba(200,130,160,0.18)" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <defs><linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity="0.3"/><stop offset="100%" stop-color="#e08090" stop-opacity="0.08"/></linearGradient></defs>
+          </svg>
+          <div class="env-letter-icon">📄</div>
+          <div class="env-content-over">
+            <div class="env-seal-badge">💋</div>
+            <div class="env-to-label">Gửi đến</div>
+            <div class="env-recipient" id="envFrom">Em Yêu Của Anh</div>
+            <div class="env-cta">✉️ &nbsp;Bấm để mở thư...</div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="divider reveal-section-item">✦ ✦ ✦</div>
+
+  <div class="section reveal-section-item">
+    <div class="section-label">Ký Ức Của Mình</div>
+    <div class="section-heading typewriter" id="headingAlbum">Album Ảnh</div>
+    <div class="album-fly-wrap" id="albumFlyWrap">
+      <div class="album-cover" id="albumCover">
+        <span class="album-icon">📷</span>
+        <div class="album-title">Chuyện Của Chúng Mình</div>
+        <div class="album-sub">Bấm để xem ảnh</div>
+        <div class="album-badge" id="photoBadge">0 ảnh</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider reveal-section-item">✦ ✦ ✦</div>
+
+  <div class="section reveal-section-item">
+    <div class="section-label">Vì Sao Anh Yêu Em</div>
+    <div class="section-heading typewriter" id="headingReasons">Những Lý Do</div>
+    <ul class="reasons-list" id="reasonsList"></ul>
+  </div>
+
+  <div class="divider reveal-section-item">✦ ✦ ✦</div>
+
+  <div class="section reveal-section-item">
+    <div class="section-label">Đo Lường Tình Yêu</div>
+    <div class="section-heading">Anh Yêu Em Bao Nhiêu?</div>
+    <div class="meter-track"><div class="meter-bar" id="meterBar">∞%</div></div>
+    <div style="font-size:0.82rem;color:#8a4060;text-align:right;margin-top:4px" id="meterLbl">Vô cực và vượt ra ngoài</div>
+  </div>
+
+  <div class="divider reveal-section-item">✦ ✦ ✦</div>
+
+  <div class="section reveal-section-item">
+    <div class="section-label">Cam Kết Của Anh</div>
+    <div class="section-heading typewriter" id="headingPromises">Lời Hứa</div>
+    <ul class="promises-list" id="promisesList"></ul>
+  </div>
+
+  <div class="reveal-bottom reveal-section-item">
+    <button class="reveal-btn" id="revealBtn">✨ Mở Điều Bí Mật ✨</button>
+    <div class="surprise-text" id="surpriseText"></div>
+  </div>
+</div>
+
+<!-- LETTER MODAL -->
+<div id="letter-modal">
+  <div class="letter-modal-inner">
+    <div class="letter-modal-seal">
+      <div class="letter-modal-seal-icon">💌</div>
+      <button class="letter-close-btn" id="letterCloseBtn">✕</button>
+    </div>
+    <div class="letter-modal-body">
+      <div class="letter-date" id="letterDate"></div>
+      <div class="letter-content-area">
+        <div class="letter-content-text" id="letterText"></div>
+      </div>
+      <div class="letter-sig-area"><div class="letter-sig-text" id="letterSig">Anh ❤️</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO MODAL -->
+<div id="photo-modal">
+  <div class="photo-modal-header">
+    <div class="photo-modal-title">Ảnh Của Chúng Mình 💕</div>
+    <button class="photo-modal-close" id="photoModalClose">✕</button>
+  </div>
+  <div id="orbital-wrap"></div>
+  <div class="orbital-hint">Kéo gần ảnh để xem to • Nhấn để xem toàn màn hình</div>
+  <div id="reaction-bar">
+    <button class="react-btn" data-emoji="❤️">❤️</button>
+    <button class="react-btn" data-emoji="😍">😍</button>
+    <button class="react-btn" data-emoji="🥰">🥰</button>
+    <button class="react-btn" data-emoji="😘">😘</button>
+    <button class="react-btn" data-emoji="💕">💕</button>
+    <button class="react-btn" data-emoji="🌸">🌸</button>
+    <button class="react-btn" data-emoji="✨">✨</button>
+  </div>
+</div>
+
+<!-- FULLSCREEN -->
+<div id="photo-fullscreen">
+  <button class="fs-close" id="fsClose">✕</button>
+  <img id="fs-img" src="" alt="">
+  <div class="fs-nav">
+    <button class="fs-btn" id="fsPrev">‹</button>
+    <div class="fs-counter" id="fsCounter">1 / 1</div>
+    <button class="fs-btn" id="fsNext">›</button>
+  </div>
+  <div id="fs-reaction-bar">
+    <button class="react-btn" data-emoji="❤️">❤️</button>
+    <button class="react-btn" data-emoji="😍">😍</button>
+    <button class="react-btn" data-emoji="🥰">🥰</button>
+    <button class="react-btn" data-emoji="😘">😘</button>
+    <button class="react-btn" data-emoji="💕">💕</button>
+    <button class="react-btn" data-emoji="🌸">🌸</button>
+    <button class="react-btn" data-emoji="✨">✨</button>
+  </div>
+</div>
+
+<button id="admin-toggle">⚙️</button>
+<div id="admin-overlay">
+  <div class="admin-sheet">
+    <button class="sheet-close-btn" id="adminCloseBtn">✕</button>
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">⚙️ Cài Đặt & Nội Dung</div>
+    <div class="sheet-sub">Mọi thay đổi được lưu tự động vào thiết bị 💾</div>
+    <div id="storage-warning">⚠️ Trình duyệt này không hỗ trợ lưu trữ. Hãy dùng Chrome/Safari để lưu được nội dung.</div>
+    <label class="field-label">Tên người nhận</label>
+    <input class="field-input" id="a-name" placeholder="Em Yêu">
+    <label class="field-label">Phụ đề hero</label>
+    <input class="field-input" id="a-tagline" placeholder="Mỗi ngày bên em...">
+    <label class="field-label">Tên trong phong bì</label>
+    <input class="field-input" id="a-envfrom" placeholder="Em Yêu Của Anh">
+    <label class="field-label">Nội dung thư tình</label>
+    <textarea class="field-textarea" id="a-letter" rows="5"></textarea>
+    <label class="field-label">Chữ ký</label>
+    <input class="field-input" id="a-sig" placeholder="Anh ❤️">
+    <hr class="admin-sep">
+    <label class="field-label">📷 Ảnh Album</label>
+    <div style="font-size:0.72rem;color:#a07080;margin-bottom:8px;">Ảnh được lưu vào thiết bị, tự hiện lại khi mở trang.</div>
+    <label class="add-song-label" for="photo-upload">📎 Thêm ảnh vào album</label>
+    <input type="file" id="photo-upload" accept="image/*" multiple style="display:none">
+    <div id="photo-admin-list" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;"></div>
+    <hr class="admin-sep">
+    <label class="field-label">Lý do yêu em</label>
+    <div id="a-reasons"></div>
+    <button class="add-row-btn" id="addReasonBtn">+ Thêm lý do</button>
+    <label class="field-label">Lời hứa</label>
+    <div id="a-promises"></div>
+    <button class="add-row-btn" id="addPromiseBtn">+ Thêm lời hứa</button>
+    <label class="field-label">Mét tình yêu (% hoặc ∞%)</label>
+    <input class="field-input" id="a-meter" placeholder="∞%">
+    <label class="field-label">Nhãn mét</label>
+    <input class="field-input" id="a-meterlbl" placeholder="Vô cực...">
+    <label class="field-label">Tin nhắn bất ngờ</label>
+    <textarea class="field-textarea" id="a-surprise" rows="3"></textarea>
+    <label class="field-label">Mật khẩu 4 số</label>
+    <input class="field-input" id="a-pass" maxlength="4" placeholder="0102" type="text" inputmode="numeric">
+    <hr class="admin-sep">
+    <label class="field-label">🎵 Nhạc Nền</label>
+    <div style="font-size:0.72rem;color:#a07080;margin-bottom:8px;">Nhạc được lưu vào thiết bị, tự phát khi mở trang.</div>
+    <div id="song-list-admin" style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px;"></div>
+    <label class="add-song-label" for="song-file-input">🎵 Thêm bài hát (MP3/OGG)</label>
+    <input type="file" id="song-file-input" accept="audio/*" multiple style="display:none">
+    <button class="save-btn" id="saveAdminBtn">💾 Lưu & Áp Dụng</button>
+  </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    /* ══════════════════════════════════════
+       1. CẤU HÌNH & KHỞI TẠO
+    ══════════════════════════════════════ */
+    const firebaseConfig = {
+        apiKey: "ĐIỀN_API_KEY_CỦA_BẠN", 
+        projectId: "danh-cho-em",
+        databaseURL: "https://danh-cho-em-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const STORE_KEY = 'danh-cho-em-v2';
+    const PHOTO_KEY = 'danh-cho-em-photos-v2';
+    const SONG_KEY  = 'danh-cho-em-songs-v2';
+
+    const FALLBACK = {
+        name: 'Em Yêu',
+        tagline: 'Mỗi ngày bên em là một ngày anh thêm yêu cuộc sống này',
+        envFrom: 'Em Yêu Của Anh',
+        letter: '...', sig: 'Anh ❤️',
+        reasons: ['Nụ cười của em làm sáng cả ngày anh ☀️', 'Trái tim em nhân hậu và ấm áp lắm 🌸'],
+        promises: ['Luôn ở bên em dù mưa hay nắng 🌦️'],
+        meter: '∞%', meterLbl: 'Vô cực', surprise: 'Anh yêu em nhiều lắm! 💕', password: '0102'
+    };
+
+    // State dùng chung
+    window.S = Object.assign({}, FALLBACK);
+    window.photos = [];
+    window.songs = [];
+
+    /* ══════════════════════════════════════
+       2. HÀM ĐỒNG BỘ FIREBASE
+    ══════════════════════════════════════ */
+    function showSaved() {
+        var el = document.getElementById('save-indicator');
+        if (el) {
+            el.classList.add('show');
+            clearTimeout(window._saveT);
+            window._saveT = setTimeout(function() { el.classList.remove('show'); }, 1800);
+        }
+    }
+
+    window.saveState = () => db.ref(STORE_KEY).set(window.S).then(showSaved);
+    window.savePhotos = () => db.ref(PHOTO_KEY).set(window.photos).then(showSaved);
+    window.saveSongs = () => db.ref(SONG_KEY).set(window.songs).then(showSaved);
+
+    // Tải dữ liệu ban đầu
+    db.ref(STORE_KEY).once('value', (s) => { if(s.exists()) window.S = Object.assign({}, FALLBACK, s.val()); render(); });
+    db.ref(PHOTO_KEY).once('value', (s) => { window.photos = s.val() || []; if(typeof renderPhotoAdminList === 'function') renderPhotoAdminList(); });
+    db.ref(SONG_KEY).once('value', (s) => { window.songs = s.val() || []; if(typeof renderSongAdminList === 'function') renderSongAdminList(); });
+
+    /* ══════════════════════════════════════
+       3. TẤT CẢ CÁC HÀM UI (Dán các hàm bạn đã gửi vào đây)
+    ══════════════════════════════════════ */
+    // Dán toàn bộ: playPop, startTypewriter, initScrollReveal, unlockApp, 
+    // openScratch, handleEnvelopeClick, playTrack, render, initPetals, 
+    // toggleAdmin, saveAdmin... vào dưới này.
+
+
+
+/* ══════════════════════════════════════
+   SOUNDS
+══════════════════════════════════════ */
+function playPop(type) {
+  type = type || 'soft';
+  try {
+    var ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (type === 'soft') {
+      var o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o1.connect(g); o2.connect(g); g.connect(ac.destination);
+      o1.type = 'sine'; o2.type = 'sine';
+      o1.frequency.setValueAtTime(520, t); o1.frequency.exponentialRampToValueAtTime(340, t+0.12);
+      o2.frequency.setValueAtTime(780, t); o2.frequency.exponentialRampToValueAtTime(440, t+0.08);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.09,t+0.01); g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+      o1.start(t); o1.stop(t+0.18); o2.start(t); o2.stop(t+0.08);
+    } else if (type === 'success') {
+      [440,554,659,880].forEach(function(f,i) {
+        setTimeout(function() {
+          var o=ac.createOscillator(),gn=ac.createGain(),t2=ac.currentTime;
+          o.connect(gn); gn.connect(ac.destination); o.type='sine'; o.frequency.value=f;
+          gn.gain.setValueAtTime(0,t2); gn.gain.linearRampToValueAtTime(0.09,t2+0.01); gn.gain.exponentialRampToValueAtTime(0.001,t2+0.22);
+          o.start(t2); o.stop(t2+0.22);
+        }, i*80);
+      });
+    } else if (type === 'error') {
+      var oe=ac.createOscillator(),ge=ac.createGain();
+      oe.connect(ge); ge.connect(ac.destination); oe.type='sine';
+      oe.frequency.setValueAtTime(220,ac.currentTime); oe.frequency.linearRampToValueAtTime(180,ac.currentTime+0.2);
+      ge.gain.setValueAtTime(0.07,ac.currentTime); ge.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.25);
+      oe.start(); oe.stop(ac.currentTime+0.25);
+    } else if (type === 'flower') {
+      var of2=ac.createOscillator(),gf2=ac.createGain();
+      of2.connect(gf2); gf2.connect(ac.destination); of2.type='sine'; of2.frequency.value=1200;
+      of2.frequency.exponentialRampToValueAtTime(1600,ac.currentTime+0.06);
+      gf2.gain.setValueAtTime(0,ac.currentTime); gf2.gain.linearRampToValueAtTime(0.06,ac.currentTime+0.01); gf2.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.12);
+      of2.start(); of2.stop(ac.currentTime+0.12);
+    }
+  } catch(e) {}
+}
+
+/* ══════════════════════════════════════
+   FLOWERS & SPARKLES
+══════════════════════════════════════ */
+var FLOWERS = ['🌸','🌺','🌼','🌻','🌹','🌷','💐','🪷'];
+function bloomFlower(x, y) {
+  playPop('flower');
+  var el = document.createElement('div');
+  el.className = 'flower-burst';
+  el.textContent = FLOWERS[Math.floor(Math.random()*FLOWERS.length)];
+  el.style.left = (x-16)+'px'; el.style.top = (y-16)+'px';
+  document.body.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 900);
+}
+var NO_BLOOM = 'button,a,input,label,.num-btn,.react-btn,.fs-btn,.orbital-photo,.envelope-btn,.scratch-close,.save-btn,.add-row-btn,.del-row,.add-song-label,.sheet-close-btn,.letter-close-btn,.photo-modal-close,.album-cover';
+document.addEventListener('click', function(e) { if (!e.target.closest(NO_BLOOM)) bloomFlower(e.clientX, e.clientY); });
+document.addEventListener('touchstart', function(e) { var t=e.touches[0]; if (!e.target.closest(NO_BLOOM)) bloomFlower(t.clientX, t.clientY); }, {passive:true});
+
+function sparkle(x, y, n) {
+  n = n || 8;
+  var emojis = ['💕','✨','🌸','💗','⭐','🌟','💖','🎀','🌷'];
+  for (var i=0; i<n; i++) {
+    var el = document.createElement('div');
+    el.className = 'sparkle-el';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    var tx=(Math.random()-0.5)*140, ty=(Math.random()-0.8)*140;
+    el.style.setProperty('--tx', tx+'px'); el.style.setProperty('--ty', ty+'px');
+    el.style.left=(x-14)+'px'; el.style.top=(y-14)+'px';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 700);
+  }
+}
+
+/* ══════════════════════════════════════
+   TYPEWRITER
+══════════════════════════════════════ */
+function startTypewriter(el) {
+  if (el.dataset.twDone) return;
+  el.dataset.twDone = '1';
+  var full = el.textContent.trim();
+  el.textContent = ''; var i = 0;
+  var tick = setInterval(function() {
+    el.textContent = full.slice(0, ++i);
+    if (i >= full.length) { clearInterval(tick); el.classList.add('done'); }
+  }, 55);
+}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+var lastScrollY = window.scrollY, scrollDir = 'down';
+window.addEventListener('scroll', function() {
+  var y = window.scrollY;
+  scrollDir = y > lastScrollY ? 'down' : 'up';
+  lastScrollY = y;
+}, {passive:true});
+
+function initScrollReveal() {
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (en.isIntersecting) {
+        en.target.classList.remove('exit-up');
+        en.target.classList.add('visible');
+        en.target.querySelectorAll('.typewriter:not([data-tw-done])').forEach(startTypewriter);
+      } else if (scrollDir === 'up' && en.target.classList.contains('visible')) {
+        en.target.classList.remove('visible'); en.target.classList.add('exit-up');
+        en.target.querySelectorAll('.typewriter').forEach(function(tw) { delete tw.dataset.twDone; tw.classList.remove('done'); });
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal-section-item').forEach(function(it) { io.observe(it); });
+
+  var envWrap = document.getElementById('envelopeFlyWrap');
+  new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (en.isIntersecting) { envWrap.classList.remove('exit-up'); setTimeout(function(){ envWrap.classList.add('fly-in'); }, 180); }
+      else if (scrollDir==='up' && envWrap.classList.contains('fly-in')) { envWrap.classList.remove('fly-in'); envWrap.classList.add('exit-up'); }
+    });
+  }, {threshold:0.15}).observe(envWrap);
+
+  var albumWrap = document.getElementById('albumFlyWrap');
+  new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (en.isIntersecting) { albumWrap.classList.remove('exit-up'); setTimeout(function(){ albumWrap.classList.add('fly-in'); }, 180); }
+      else if (scrollDir==='up' && albumWrap.classList.contains('fly-in')) { albumWrap.classList.remove('fly-in'); albumWrap.classList.add('exit-up'); }
+    });
+  }, {threshold:0.15}).observe(albumWrap);
+
+  initStaggerObservers();
+}
+
+function initStaggerObservers() {
+  var pl = document.getElementById('promisesList');
+  if (pl) {
+    new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.isIntersecting) {
+          pl.querySelectorAll('.promise-item').forEach(function(item,idx) {
+            item.classList.remove('exit-up');
+            setTimeout(function(){ item.classList.add('item-visible'); }, 100+idx*130);
+          });
+        } else if (scrollDir==='up') {
+          Array.from(pl.querySelectorAll('.promise-item.item-visible')).reverse().forEach(function(item,idx) {
+            setTimeout(function(){ item.classList.remove('item-visible'); item.classList.add('exit-up'); }, idx*60);
+          });
+        }
+      });
+    }, {threshold:0.08}).observe(pl);
+  }
+  var rl = document.getElementById('reasonsList');
+  if (rl) {
+    new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.isIntersecting) {
+          rl.querySelectorAll('.reason-item').forEach(function(item,idx) {
+            item.classList.remove('exit-up');
+            setTimeout(function(){ item.classList.add('item-visible'); }, 80+idx*110);
+          });
+        } else if (scrollDir==='up') {
+          Array.from(rl.querySelectorAll('.reason-item.item-visible')).reverse().forEach(function(item,idx) {
+            setTimeout(function(){ item.classList.remove('item-visible'); item.classList.add('exit-up'); }, idx*60);
+          });
+        }
+      });
+    }, {threshold:0.08}).observe(rl);
+  }
+}
+
+/* ══════════════════════════════════════
+   PIN LOCK
+══════════════════════════════════════ */
+var currentPin = '';
+
+document.querySelectorAll('.num-btn[data-n]').forEach(function(btn) {
+  btn.addEventListener('click', function() { pressNum(this.dataset.n); });
+});
+document.getElementById('delBtn').addEventListener('click', pressDelete);
+document.getElementById('hintLink').addEventListener('click', openScratch);
+
+function pressNum(n) {
+  if (currentPin.length >= 4) return;
+  playPop('soft'); currentPin += n; updateDots();
+  if (currentPin.length === 4) setTimeout(checkPin, 120);
+}
+function pressDelete() {
+  if (!currentPin.length) return;
+  playPop('soft'); currentPin = currentPin.slice(0,-1); updateDots();
+}
+function updateDots() {
+  for (var i=0; i<4; i++) {
+    var d = document.getElementById('dot'+i);
+    d.classList.toggle('filled', i < currentPin.length);
+    d.classList.remove('wrong');
+  }
+}
+function checkPin() {
+  if (currentPin === S.password) {
+    playPop('success'); setTimeout(unlockApp, 350);
+  } else {
+    playPop('error');
+    for (var i=0; i<4; i++) {
+      var d = document.getElementById('dot'+i);
+      d.classList.remove('filled'); d.classList.add('wrong');
+    }
+    setTimeout(function(){ currentPin=''; updateDots(); }, 700);
+  }
+}
+function unlockApp() {
+  var ls = document.getElementById('lock-screen');
+  ls.style.opacity='0'; ls.style.transform='scale(1.05)';
+  setTimeout(function(){ ls.style.display='none'; }, 600);
+  document.getElementById('main-content').style.display = 'block';
+  render(); initPetals(); initScrollReveal();
+  setTimeout(function(){
+    var mb=document.getElementById('meterBar');
+    var pct=S.meter.indexOf('∞')>=0?100:Math.min(parseInt(S.meter)||100,100);
+    mb.style.width=pct+'%';
+  }, 800);
+  startMusic();
+}
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('lock-screen').style.display==='none') return;
+  if (e.key>='0'&&e.key<='9') pressNum(e.key);
+  if (e.key==='Backspace') pressDelete();
+});
+
+/* ══════════════════════════════════════
+   SCRATCH
+══════════════════════════════════════ */
+var scratchInited = false;
+function openScratch() {
+  playPop();
+  document.getElementById('scratch-reveal').textContent = S.password.split('').join(' ');
+  document.getElementById('scratch-modal').classList.add('open');
+  if (!scratchInited) initScratch();
+}
+function closeScratch() { playPop(); document.getElementById('scratch-modal').classList.remove('open'); }
+document.getElementById('scratchCloseBtn').addEventListener('click', closeScratch);
+
+function initScratch() {
+  scratchInited = true;
+  var canvas=document.getElementById('scratch-canvas'), ctx=canvas.getContext('2d');
+  var g=ctx.createLinearGradient(0,0,220,72);
+  g.addColorStop(0,'#c0a0b0'); g.addColorStop(0.5,'#e8d0da'); g.addColorStop(1,'#b090a0');
+  ctx.fillStyle=g; ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(0,0,220,72,12); else ctx.rect(0,0,220,72);
+  ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.font='12px serif';
+  for(var i=0;i<220;i+=20) for(var j=0;j<72;j+=20) ctx.fillText('✦',i,j+14);
+  ctx.fillStyle='#9a7080'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('CÀO ĐỂ XEM',110,35); ctx.font='11px sans-serif'; ctx.fillText('Mật khẩu bí mật',110,52);
+  var drawing=false;
+  function scratch(x,y){ ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(x,y,22,0,Math.PI*2); ctx.fill(); }
+  canvas.addEventListener('mousedown',function(e){drawing=true;var r=canvas.getBoundingClientRect();scratch(e.clientX-r.left,e.clientY-r.top);});
+  canvas.addEventListener('mousemove',function(e){if(!drawing)return;var r=canvas.getBoundingClientRect();scratch(e.clientX-r.left,e.clientY-r.top);});
+  canvas.addEventListener('mouseup',function(){drawing=false;});
+  canvas.addEventListener('touchstart',function(e){e.preventDefault();drawing=true;var r=canvas.getBoundingClientRect(),t=e.touches[0];scratch(t.clientX-r.left,t.clientY-r.top);},{passive:false});
+  canvas.addEventListener('touchmove',function(e){e.preventDefault();if(!drawing)return;var r=canvas.getBoundingClientRect(),t=e.touches[0];scratch(t.clientX-r.left,t.clientY-r.top);},{passive:false});
+  canvas.addEventListener('touchend',function(){drawing=false;});
+}
+
+/* ══════════════════════════════════════
+   ENVELOPE / LETTER
+══════════════════════════════════════ */
+var letterOpened = false;
+document.getElementById('envelopeBtn').addEventListener('click', handleEnvelopeClick);
+document.getElementById('letterCloseBtn').addEventListener('click', function(){ playPop(); closeLetter(); });
+document.getElementById('letter-modal').addEventListener('click', function(e){ if(e.target===this){playPop();closeLetter();} });
+
+function handleEnvelopeClick() {
+  if (letterOpened) return;
+  playPop('soft');
+  var btn=document.getElementById('envelopeBtn'), wrap=document.getElementById('envWrap');
+  btn.classList.add('shaking');
+  setTimeout(function(){
+    btn.classList.remove('shaking');
+    wrap.classList.add('opening');
+    setTimeout(function(){
+      letterOpened=true; openLetter();
+      setTimeout(function(){ wrap.classList.remove('opening'); }, 500);
+    }, 500);
+  }, 550);
+}
+function openLetter() {
+  var now=new Date();
+  var months=['tháng 1','tháng 2','tháng 3','tháng 4','tháng 5','tháng 6','tháng 7','tháng 8','tháng 9','tháng 10','tháng 11','tháng 12'];
+  document.getElementById('letterDate').textContent='Ngày '+now.getDate()+' '+months[now.getMonth()]+' năm '+now.getFullYear();
+  document.getElementById('letterSig').textContent=S.sig;
+  document.getElementById('letter-modal').classList.add('open');
+  sparkle(window.innerWidth/2, window.innerHeight/2, 6);
+  animateLetterText(S.letter);
+}
+function animateLetterText(text) {
+  var container=document.getElementById('letterText');
+  container.innerHTML='';
+  var chars=Array.from(text), delay=0;
+  chars.forEach(function(ch){
+    if(ch==='\n'){
+      var d=delay; setTimeout(function(){ container.appendChild(document.createElement('br')); },d); delay+=18;
+    } else {
+      var span=document.createElement('span');
+      span.className='letter-char'; span.textContent=ch;
+      span.style.animationDelay=delay+'ms'; container.appendChild(span);
+      delay+=ch===' '?8:28;
+    }
+  });
+  var sig=document.getElementById('letterSig');
+  sig.style.opacity='0'; sig.style.transition='opacity 0.8s ease';
+  setTimeout(function(){ sig.style.opacity='1'; }, delay+200);
+}
+function closeLetter() { document.getElementById('letter-modal').classList.remove('open'); letterOpened=false; }
+
+/* ══════════════════════════════════════
+   MUSIC
+══════════════════════════════════════ */
+var musicIdx=0, musicPlaying=false;
+document.getElementById('song-file-input').addEventListener('change', handleSongUpload);
+
+function startMusic() { if (!songs.length) return; playTrack(0); }
+function playTrack(idx) {
+  if (!songs.length) return;
+  musicIdx = ((idx%songs.length)+songs.length)%songs.length;
+  var audio=document.getElementById('bg-audio');
+  audio.onended=audio.oncanplay=audio.onerror=null;
+  audio.volume=0.45; audio.loop=(songs.length===1);
+  audio.onended=function(){ if(songs.length>1) playTrack(musicIdx+1); };
+  audio.onerror=function(){ if(songs.length>1) setTimeout(function(){ playTrack(musicIdx+1); },500); };
+  audio.oncanplay=function(){
+    audio.oncanplay=null;
+    var p=audio.play();
+    if(p!==undefined) p.then(function(){musicPlaying=true;}).catch(attachResumeListener);
+    else musicPlaying=true;
+  };
+  audio.src=songs[musicIdx].data; audio.load();
+}
+function attachResumeListener() {
+  var tryPlay=function(){
+    document.getElementById('bg-audio').play().then(function(){musicPlaying=true;}).catch(function(){});
+  };
+  ['click','keydown','touchstart','scroll'].forEach(function(ev){ document.addEventListener(ev,tryPlay,{once:true}); });
+}
+function handleSongUpload(e) {
+  var files=Array.from(e.target.files), loaded=0;
+  files.forEach(function(file){
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      songs.push({name:file.name.replace(/\.[^.]+$/,''), data:ev.target.result});
+      loaded++;
+      if(loaded===files.length){
+        saveSongs(); playPop('success'); renderSongAdminList();
+        if(document.getElementById('main-content').style.display!=='none'&&!musicPlaying) playTrack(songs.length-1);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value='';
+}
+function renderSongAdminList() {
+  var list=document.getElementById('song-list-admin');
+  list.innerHTML='';
+  songs.forEach(function(s,i){
+    var row=document.createElement('div');
+    row.className='song-row';
+    row.innerHTML='<span>🎵 '+s.name+'</span><button class="song-del">🗑</button>';
+    row.querySelector('.song-del').addEventListener('click', function(){ deleteSong(i); });
+    list.appendChild(row);
+  });
+  if(!songs.length) list.innerHTML='<div style="font-size:0.78rem;color:#b0909a;text-align:center;padding:8px;">Chưa có bài nào</div>';
+}
+function deleteSong(idx) {
+  playPop(); songs.splice(idx,1); saveSongs(); renderSongAdminList();
+  if(!songs.length){ var a=document.getElementById('bg-audio'); a.pause(); a.src=''; musicPlaying=false; }
+  else if(musicIdx>=songs.length) playTrack(0);
+}
+
+/* ══════════════════════════════════════
+   PHOTOS
+══════════════════════════════════════ */
+document.getElementById('photo-upload').addEventListener('change', handlePhotoUpload);
+
+function handlePhotoUpload(e) {
+  var files=Array.from(e.target.files), loaded=0;
+  files.forEach(function(file){
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      photos.push(ev.target.result); loaded++;
+      if(loaded===files.length){ savePhotos(); updatePhotoBadge(); playPop('success'); renderPhotoAdminList(); }
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value='';
+}
+function updatePhotoBadge() { document.getElementById('photoBadge').textContent=photos.length+' ảnh'; }
+function renderPhotoAdminList() {
+  var list=document.getElementById('photo-admin-list');
+  list.innerHTML='';
+  photos.forEach(function(p,i){
+    var row=document.createElement('div');
+    row.className='song-row';
+    row.innerHTML='<img src="'+p+'" style="width:36px;height:36px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span>Ảnh '+(i+1)+'</span><button class="song-del">🗑</button>';
+    row.querySelector('.song-del').addEventListener('click', function(){ deletePhoto(i); });
+    list.appendChild(row);
+  });
+}
+function deletePhoto(idx) { playPop(); photos.splice(idx,1); savePhotos(); updatePhotoBadge(); renderPhotoAdminList(); }
+
+/* ══════════════════════════════════════
+   ORBITAL PHOTO VIEW
+══════════════════════════════════════ */
+var orbitalItems=[], orbitalRaf=null, mouseX=-9999, mouseY=-9999;
+var PLACEHOLDERS=[
+  {icon:'🌅',label:'Lần đầu gặp'},{icon:'💞',label:'Hẹn hò đầu'},
+  {icon:'🎂',label:'Sinh nhật em'},{icon:'✈️',label:'Chuyến đi đôi'},
+  {icon:'☕',label:'Khoảnh khắc thường ngày'},{icon:'🌟',label:'Kỷ niệm đặc biệt'},
+  {icon:'🌸',label:'Dạo phố'},{icon:'🎵',label:'Ca khúc yêu thích'}
+];
+
+document.getElementById('albumCover').addEventListener('click', openPhotoModal);
+document.getElementById('photoModalClose').addEventListener('click', function(){ playPop(); closePhotoModal(); });
+document.getElementById('photo-modal').addEventListener('click', function(e){ if(e.target===this){playPop();closePhotoModal();} });
+
+function openPhotoModal() { playPop(); document.getElementById('photo-modal').classList.add('open'); buildOrbital(); }
+function closePhotoModal() { document.getElementById('photo-modal').classList.remove('open'); cancelAnimationFrame(orbitalRaf); document.getElementById('orbital-wrap').innerHTML=''; orbitalItems=[]; }
+
+function buildOrbital() {
+  var wrap=document.getElementById('orbital-wrap');
+  wrap.innerHTML=''; orbitalItems=[];
+  var use=photos.length>0, items=use?photos:PLACEHOLDERS, n=items.length;
+  var W=wrap.offsetWidth||window.innerWidth, H=wrap.offsetHeight||window.innerHeight;
+  var cx=W/2, cy=H/2, minWH=Math.min(W,H);
+  var rings=n<=0?[0,0,0]:n===1?[1,0,0]:n<=6?[1,n-1,0]:[1,Math.min(n-1,6),Math.max(0,n-7)];
+  var rSize=[minWH*0.28,minWH*0.155,minWH*0.1];
+  var rRad=[0,minWH*0.27,minWH*0.44];
+  var idx=0;
+  rings.forEach(function(count,ri){
+    for(var i=0;i<count;i++){
+      var angle=ri===0?0:(2*Math.PI/count)*i-Math.PI/2;
+      var x=cx+rRad[ri]*Math.cos(angle), y=cy+rRad[ri]*Math.sin(angle), sz=rSize[ri];
+      var el=document.createElement('div');
+      el.className='orbital-photo'+(ri===0?' center-photo':'');
+      el.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(x-sz/2)+'px;top:'+(y-sz/2)+'px;z-index:'+(ri===0?50:30-ri*5)+';';
+      if(use){
+        var img=document.createElement('img'); img.src=items[idx]; img.alt='';
+        el.appendChild(img);
+        (function(ci){ el.addEventListener('click',function(){ playPop(); openFullscreen(ci); }); })(idx);
+      } else {
+        var ph=document.createElement('div'); ph.className='orbital-photo-placeholder';
+        ph.innerHTML='<div class="ph-icon">'+items[idx].icon+'</div><div class="ph-label">'+items[idx].label+'</div>';
+        el.appendChild(ph);
+      }
+      wrap.appendChild(el);
+      orbitalItems.push({el:el,x:x,y:y,baseSize:sz,ri:ri});
+      idx++;
+    }
+  });
+  wrap.addEventListener('mousemove',function(e){mouseX=e.clientX;mouseY=e.clientY;});
+  wrap.addEventListener('touchmove',function(e){var t=e.touches[0];mouseX=t.clientX;mouseY=t.clientY;},{passive:true});
+  wrap.addEventListener('mouseleave',function(){mouseX=-9999;mouseY=-9999;});
+  startOrbitalAnim();
+  wrap.querySelectorAll('.orbital-photo').forEach(function(el,i){ setTimeout(function(){el.classList.add('photo-shown');},120+i*140); });
+}
+function startOrbitalAnim() {
+  cancelAnimationFrame(orbitalRaf);
+  function frame() {
+    orbitalItems.forEach(function(item){
+      var r=item.el.getBoundingClientRect();
+      var ecx=r.left+r.width/2, ecy=r.top+r.height/2;
+      var dist=Math.hypot(mouseX-ecx,mouseY-ecy);
+      var influence=180, maxScale=item.ri===0?1.3:1.65;
+      var target=dist<influence?1+(maxScale-1)*(1-dist/influence):1;
+      var cur=parseFloat(item.el.dataset.scale||'1');
+      var ns=cur+(target-cur)*0.1;
+      item.el.dataset.scale=ns;
+      item.el.style.transform='scale('+ns+')';
+      item.el.style.zIndex=Math.round(ns*10+(item.ri===0?50:20));
+    });
+    orbitalRaf=requestAnimationFrame(frame);
+  }
+  orbitalRaf=requestAnimationFrame(frame);
+}
+
+/* ── reactions ── */
+document.querySelectorAll('#reaction-bar .react-btn, #fs-reaction-bar .react-btn').forEach(function(btn){
+  btn.addEventListener('click',function(e){ sendReaction(this.dataset.emoji,e); });
+});
+function sendReaction(emoji,e) {
+  playPop('flower');
+  var x=e.clientX||window.innerWidth/2, y=e.clientY||window.innerHeight/2;
+  var el=document.createElement('div'); el.className='react-float'; el.textContent=emoji;
+  el.style.left=(x-16)+'px'; el.style.top=(y-16)+'px'; document.body.appendChild(el);
+  setTimeout(function(){el.remove();},1600);
+  for(var i=0;i<4;i++){
+    var s=document.createElement('div'); s.className='sparkle-el'; s.textContent=emoji;
+    var tx=(Math.random()-0.5)*80, ty=(Math.random()-0.8)*80;
+    s.style.setProperty('--tx',tx+'px'); s.style.setProperty('--ty',ty+'px');
+    s.style.left=(x-14)+'px'; s.style.top=(y-14)+'px'; s.style.fontSize='1rem';
+    document.body.appendChild(s); setTimeout(function(){s.remove();},700);
+  }
+}
+
+/* ══════════════════════════════════════
+   FULLSCREEN
+══════════════════════════════════════ */
+var fsIndex=0;
+document.getElementById('fsClose').addEventListener('click',function(){playPop();closeFullscreen();});
+document.getElementById('fsPrev').addEventListener('click',function(){playPop();fsNav(-1);});
+document.getElementById('fsNext').addEventListener('click',function(){playPop();fsNav(1);});
+
+var fsSwipeX=null;
+document.getElementById('photo-fullscreen').addEventListener('touchstart',function(e){fsSwipeX=e.touches[0].clientX;});
+document.getElementById('photo-fullscreen').addEventListener('touchend',function(e){
+  if(fsSwipeX===null)return; var dx=e.changedTouches[0].clientX-fsSwipeX;
+  if(Math.abs(dx)>40) fsNav(dx<0?1:-1); fsSwipeX=null;
+});
+
+function openFullscreen(idx) {
+  if(!photos.length)return; playPop();
+  fsIndex=idx; document.getElementById('photo-fullscreen').classList.add('open'); updateFS();
+}
+function closeFullscreen() { document.getElementById('photo-fullscreen').classList.remove('open'); }
+function fsNav(dir) { fsIndex=(fsIndex+dir+photos.length)%photos.length; updateFS(); }
+function updateFS() {
+  document.getElementById('fs-img').src=photos[fsIndex];
+  document.getElementById('fsCounter').textContent=(fsIndex+1)+' / '+photos.length;
+}
+
+/* ══════════════════════════════════════
+   REVEAL BUTTON
+══════════════════════════════════════ */
+document.getElementById('revealBtn').addEventListener('click', handleReveal);
+function handleReveal(e) {
+  playPop('success'); sparkle(e.clientX,e.clientY,12);
+  var msg=document.getElementById('surpriseText');
+  msg.textContent=S.surprise; msg.classList.add('show');
+  document.getElementById('revealBtn').textContent='💖 Anh Yêu Em Mãi Mãi 💖';
+  for(var i=0;i<6;i++) setTimeout(function(){ sparkle(Math.random()*window.innerWidth,Math.random()*window.innerHeight*0.7,6); },i*100);
+}
+
+/* ══════════════════════════════════════
+   RENDER
+══════════════════════════════════════ */
+function render() {
+  document.getElementById('heroName').textContent=S.name;
+  document.getElementById('heroTagline').textContent=S.tagline;
+  document.getElementById('envFrom').textContent=S.envFrom;
+  document.getElementById('meterBar').textContent=S.meter;
+  document.getElementById('meterLbl').textContent=S.meterLbl;
+
+  var rl=document.getElementById('reasonsList'); rl.innerHTML='';
+  S.reasons.forEach(function(r,i){
+    var li=document.createElement('li'); li.className='reason-item';
+    li.innerHTML='<span class="reason-num">'+(i+1)+'</span><span>'+r+'</span>';
+    rl.appendChild(li);
+  });
+
+  var pl=document.getElementById('promisesList'); pl.innerHTML='';
+  S.promises.forEach(function(p){
+    var li=document.createElement('li'); li.className='promise-item';
+    li.innerHTML='<span class="promise-icon">🤝</span><span>'+p+'</span>';
+    li.addEventListener('click',function(ev){
+      playPop(); sparkle(ev.clientX,ev.clientY,4);
+      this.classList.toggle('checked');
+      this.querySelector('.promise-icon').textContent=this.classList.contains('checked')?'✅':'🤝';
+    });
+    pl.appendChild(li);
+  });
+
+  updatePhotoBadge();
+  if(document.getElementById('main-content').style.display!=='none') initStaggerObservers();
+}
+
+/* ══════════════════════════════════════
+   PETALS
+══════════════════════════════════════ */
+function initPetals() {
+  var layer=document.getElementById('petalLayer');
+  ['🌸','🌺','✨','💕','🌷','💗'].forEach(function(p){
+    for(var i=0;i<4;i++){
+      var el=document.createElement('div'); el.className='petal'; el.textContent=p;
+      el.style.left=Math.random()*100+'%'; el.style.fontSize=(0.7+Math.random()*0.9)+'rem';
+      el.style.animationDuration=(10+Math.random()*14)+'s'; el.style.animationDelay=(Math.random()*14)+'s';
+      layer.appendChild(el);
+    }
+  });
+}
+
+/* ══════════════════════════════════════
+   LOCK STARS
+══════════════════════════════════════ */
+(function(){
+  var l=document.getElementById('lockStars');
+  for(var i=0;i<80;i++){
+    var s=document.createElement('div'); s.className='star';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDuration=(1.5+Math.random()*3)+'s'; s.style.animationDelay=(Math.random()*3)+'s';
+    l.appendChild(s);
+  }
+})();
+
+/* ══════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════ */
+document.getElementById('admin-toggle').addEventListener('click', function(){ playPop(); toggleAdmin(); });
+document.getElementById('adminCloseBtn').addEventListener('click', function(){ playPop(); toggleAdmin(); });
+document.getElementById('admin-overlay').addEventListener('click', function(e){ if(e.target===this){playPop();toggleAdmin();} });
+document.getElementById('addReasonBtn').addEventListener('click', function(){ playPop(); addRow('a-reasons','Lý do...'); });
+document.getElementById('addPromiseBtn').addEventListener('click', function(){ playPop(); addRow('a-promises','Lời hứa...'); });
+document.getElementById('saveAdminBtn').addEventListener('click', saveAdmin);
+
+function toggleAdmin() {
+  var ov=document.getElementById('admin-overlay');
+  if(ov.classList.toggle('open')) loadAdminForm();
+}
+function loadAdminForm() {
+  document.getElementById('a-name').value=S.name;
+  document.getElementById('a-tagline').value=S.tagline;
+  document.getElementById('a-envfrom').value=S.envFrom;
+  document.getElementById('a-letter').value=S.letter;
+  document.getElementById('a-sig').value=S.sig;
+  document.getElementById('a-meter').value=S.meter;
+  document.getElementById('a-meterlbl').value=S.meterLbl;
+  document.getElementById('a-surprise').value=S.surprise;
+  document.getElementById('a-pass').value=S.password;
+  var rw=document.getElementById('a-reasons'); rw.innerHTML='';
+  S.reasons.forEach(function(r){ addRow('a-reasons','Lý do...',r); });
+  var pw=document.getElementById('a-promises'); pw.innerHTML='';
+  S.promises.forEach(function(p){ addRow('a-promises','Lời hứa...',p); });
+  renderPhotoAdminList(); renderSongAdminList();
+}
+function addRow(id,ph,val) {
+  val=val||'';
+  var w=document.getElementById(id), d=document.createElement('div');
+  d.className='list-row';
+  d.innerHTML='<input class="field-input" type="text" placeholder="'+ph+'" value="'+val.replace(/"/g,'&quot;')+'"><button class="del-row">🗑</button>';
+  d.querySelector('.del-row').addEventListener('click',function(){ playPop(); d.remove(); });
+  w.appendChild(d);
+}
+function saveAdmin() {
+  playPop('success');
+  S.name     = document.getElementById('a-name').value    || FALLBACK.name;
+  S.tagline  = document.getElementById('a-tagline').value || FALLBACK.tagline;
+  S.envFrom  = document.getElementById('a-envfrom').value || FALLBACK.envFrom;
+  S.letter   = document.getElementById('a-letter').value;
+  S.sig      = document.getElementById('a-sig').value     || FALLBACK.sig;
+  S.meter    = document.getElementById('a-meter').value   || FALLBACK.meter;
+  S.meterLbl = document.getElementById('a-meterlbl').value;
+  S.surprise = document.getElementById('a-surprise').value;
+  var pass=document.getElementById('a-pass').value.replace(/\D/g,'').slice(0,4);
+  if(pass.length===4) S.password=pass;
+  S.reasons  = Array.from(document.querySelectorAll('#a-reasons .list-row input')).map(function(i){return i.value.trim();}).filter(Boolean);
+  S.promises = Array.from(document.querySelectorAll('#a-promises .list-row input')).map(function(i){return i.value.trim();}).filter(Boolean);
+
+  saveState();
+  scratchInited=false; letterOpened=false; render();
+
+  var mb=document.getElementById('meterBar'); mb.style.width='0%';
+  setTimeout(function(){
+    var pct=S.meter.indexOf('∞')>=0?100:Math.min(parseInt(S.meter)||100,100);
+    mb.style.width=pct+'%';
+  }, 100);
+
+  document.getElementById('revealBtn').textContent='✨ Mở Điều Bí Mật ✨';
+  document.getElementById('surpriseText').classList.remove('show');
+  toggleAdmin();
+  for(var i=0;i<5;i++) setTimeout(function(){ sparkle(Math.random()*window.innerWidth,Math.random()*window.innerHeight*0.7,5); },i*80);
+}
+
+})(); // end IIFE
+</script>
+</body>
+</html>
+fonts.googleapis.com
