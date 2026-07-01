@@ -211,7 +211,7 @@ body {
 .photo-modal-title { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: #f7d6df; }
 .photo-modal-close { background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 38px; height: 38px; color: #f7d6df; font-size: 1rem; cursor: pointer; }
 #orbital-wrap { position: relative; width: 100vw; height: 100vh; display: block; overflow: hidden; }
-.orbital-photo { position: absolute; border-radius: 50%; overflow: hidden; cursor: pointer; border: 3px solid rgba(255,255,255,0.15); background: #2a0a18; user-select: none; opacity: 0; transition: opacity 0.6s ease; }
+.orbital-photo { position: absolute; border-radius: 22px; overflow: hidden; cursor: pointer; border: 3px solid rgba(255,255,255,0.15); background: #2a0a18; user-select: none; opacity: 0; transition: opacity 0.6s ease, border-radius 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
 .orbital-photo.photo-shown { opacity: 1; }
 .orbital-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .orbital-photo.center-photo { border-color: rgba(200,65,90,0.8); box-shadow: 0 0 0 3px rgba(200,65,90,0.4), 0 16px 60px rgba(200,65,90,0.35); z-index: 50 !important; }
@@ -226,7 +226,7 @@ body {
 /* ── FULLSCREEN ── */
 #photo-fullscreen { display: none; position: fixed; inset: 0; z-index: 700; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; flex-direction: column; }
 #photo-fullscreen.open { display: flex; }
-#fs-img { max-width: 96vw; max-height: 74vh; object-fit: contain; border-radius: 8px; box-shadow: 0 8px 48px rgba(0,0,0,0.6); }
+#fs-img { max-width: 92vw; max-height: min(66vh, calc(100vh - 220px)); width: auto; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 18px; box-shadow: 0 8px 48px rgba(0,0,0,0.6); }
 .fs-nav { display: flex; gap: 20px; margin-top: 16px; align-items: center; }
 .fs-btn { background: rgba(255,255,255,0.12); border: none; border-radius: 50%; width: 48px; height: 48px; color: #fff; font-size: 1.2rem; cursor: pointer; }
 .fs-btn:hover { background: rgba(200,65,90,0.5); }
@@ -283,6 +283,38 @@ body {
 #save-indicator { position: fixed; bottom: 76px; right: 16px; z-index: 9000; background: rgba(122,28,53,0.92); color: #fff; border-radius: 12px; padding: 8px 16px; font-size: 0.78rem; font-family: 'Quicksand', sans-serif; pointer-events: none; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
 #save-indicator.show { opacity: 1; }
 #storage-warning { display: none; background: #fff3cd; border: 1px solid #ffc107; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 0.78rem; color: #856404; line-height: 1.5; }
+
+/* ── PHOTO EDIT BUTTON (admin list) ── */
+.photo-edit-btn { background: #fdeef2; border: none; border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 0.85rem; flex-shrink: 0; }
+
+/* ── CROP MODAL ── */
+#crop-modal { display: none; position: fixed; inset: 0; z-index: 1200; background: rgba(10,0,6,0.92); align-items: center; justify-content: center; backdrop-filter: blur(6px); padding: 20px; }
+#crop-modal.open { display: flex; }
+.crop-box { background: #fdf7f0; border-radius: 24px; padding: 22px 20px; max-width: 340px; width: 100%; text-align: center; animation: popUp 0.3s cubic-bezier(.4,0,.2,1); }
+.crop-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--deep); margin-bottom: 2px; }
+.crop-sub { font-size: 0.72rem; color: var(--sage); margin-bottom: 14px; }
+.crop-stage { position: relative; width: 220px; height: 330px; margin: 0 auto 14px; border-radius: 18px; overflow: hidden; background: #1a0610; box-shadow: 0 6px 24px rgba(0,0,0,0.25), 0 0 0 3px rgba(200,65,90,0.35); touch-action: none; cursor: grab; }
+.crop-stage:active { cursor: grabbing; }
+.crop-stage img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; pointer-events: none; -webkit-user-drag: none; will-change: transform; }
+.crop-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.28) 1px, transparent 1px); background-size: 33.33% 33.33%; opacity: 0.6; }
+.crop-zoom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.crop-zoom-row span { font-size: 0.9rem; }
+.crop-zoom-row input[type=range] { flex: 1; accent-color: var(--rose); }
+.crop-hint { font-size: 0.7rem; color: var(--sage); margin-bottom: 14px; }
+.crop-btn-row { display: flex; gap: 8px; }
+.crop-btn { flex: 1; border-radius: 12px; padding: 11px; font-size: 0.85rem; cursor: pointer; font-family: 'Quicksand', sans-serif; font-weight: 600; border: none; }
+.crop-btn.confirm { background: linear-gradient(135deg, #e8748a, var(--rose)); color: #fff; box-shadow: 0 4px 16px rgba(200,65,90,0.3); }
+.crop-btn.cancel { background: transparent; border: 1.5px solid var(--blush); color: var(--sage); }
+.crop-progress { font-size: 0.7rem; color: var(--rose); margin-bottom: 8px; letter-spacing: 1px; }
+
+/* ── QR SURPRISE BOX ── */
+.qr-surprise-box { display: none; margin: 22px auto 0; max-width: 220px; background: #fffdf9; border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 12px 40px rgba(200,65,90,0.25); text-align: center; animation: popIn 0.5s cubic-bezier(.4,0,.2,1); }
+.qr-surprise-box.show { display: block; }
+.qr-surprise-box img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.qr-surprise-label { font-size: 0.78rem; font-style: italic; color: var(--sage); font-family: 'Cormorant Garamond', serif; }
+.qr-admin-preview { display: flex; align-items: center; gap: 8px; background: #fdf7f9; border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
+.qr-admin-preview img { width: 40px; height: 40px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.qr-admin-preview span { flex: 1; font-size: 0.8rem; color: var(--ink); }
 </style>
 <!-- Cấu hình Font và Style của bạn ở đây... -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -419,6 +451,10 @@ body {
   <div class="reveal-bottom reveal-section-item">
     <button class="reveal-btn" id="revealBtn">✨ Mở Điều Bí Mật ✨</button>
     <div class="surprise-text" id="surpriseText"></div>
+    <div class="qr-surprise-box" id="qrSurpriseBox">
+      <img id="qrSurpriseImg" src="" alt="QR bí mật">
+      <div class="qr-surprise-label">📱 Quét mã này để nhận thêm bất ngờ nhé 💌</div>
+    </div>
   </div>
 </div>
 
@@ -478,6 +514,29 @@ body {
   </div>
 </div>
 
+<!-- CROP MODAL -->
+<div id="crop-modal">
+  <div class="crop-box">
+    <div class="crop-title">🖼️ Chỉnh Khung Ảnh</div>
+    <div class="crop-progress" id="cropProgress"></div>
+    <div class="crop-sub">Kéo ảnh để chọn góc đẹp nhất</div>
+    <div class="crop-stage" id="cropStage">
+      <img id="cropImg" src="" alt="">
+      <div class="crop-grid"></div>
+    </div>
+    <div class="crop-zoom-row">
+      <span>🔍</span>
+      <input type="range" id="cropZoom" min="0" max="100" value="0">
+      <span>🔍</span>
+    </div>
+    <div class="crop-hint">Khung cố định tỉ lệ 40:60 cho mọi ảnh</div>
+    <div class="crop-btn-row">
+      <button class="crop-btn cancel" id="cropCancelBtn">Hủy ảnh này</button>
+      <button class="crop-btn confirm" id="cropConfirmBtn">✓ Xong</button>
+    </div>
+  </div>
+</div>
+
 <button id="admin-toggle">⚙️</button>
 <div id="admin-overlay">
   <div class="admin-sheet">
@@ -502,6 +561,12 @@ body {
     <label class="add-song-label" for="photo-upload">📎 Thêm ảnh vào album</label>
     <input type="file" id="photo-upload" accept="image/*" multiple style="display:none">
     <div id="photo-admin-list" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;"></div>
+    <hr class="admin-sep">
+    <label class="field-label">🔳 Ảnh QR Bất Ngờ</label>
+    <div style="font-size:0.72rem;color:#a07080;margin-bottom:8px;">Ảnh QR sẽ hiện ra khi em bấm "Mở Điều Bí Mật" ở cuối trang.</div>
+    <label class="add-song-label" for="qr-upload">📎 Thêm / thay ảnh QR</label>
+    <input type="file" id="qr-upload" accept="image/*" style="display:none">
+    <div id="qr-admin-preview-wrap"></div>
     <hr class="admin-sep">
     <label class="field-label">Lý do yêu em</label>
     <div id="a-reasons"></div>
@@ -535,7 +600,7 @@ body {
        1. CẤU HÌNH & KHỞI TẠO
     ══════════════════════════════════════ */
     const firebaseConfig = {
-        apiKey: "ĐIỀN_API_KEY_CỦA_BẠN", 
+        apiKey: "Danh-cho-em", 
         projectId: "danh-cho-em",
         databaseURL: "https://danh-cho-em-default-rtdb.asia-southeast1.firebasedatabase.app/"
     };
@@ -546,6 +611,7 @@ body {
     const STORE_KEY = 'danh-cho-em-v2';
     const PHOTO_KEY = 'danh-cho-em-photos-v2';
     const SONG_KEY  = 'danh-cho-em-songs-v2';
+    const QR_KEY    = 'danh-cho-em-qr-v2';
 
     const FALLBACK = {
         name: 'Em Yêu',
@@ -561,6 +627,7 @@ body {
     window.S = Object.assign({}, FALLBACK);
     window.photos = [];
     window.songs = [];
+    window.qrImage = null;
 
     /* ══════════════════════════════════════
        2. HÀM ĐỒNG BỘ FIREBASE
@@ -577,11 +644,13 @@ body {
     window.saveState = () => db.ref(STORE_KEY).set(window.S).then(showSaved);
     window.savePhotos = () => db.ref(PHOTO_KEY).set(window.photos).then(showSaved);
     window.saveSongs = () => db.ref(SONG_KEY).set(window.songs).then(showSaved);
+    window.saveQr = () => db.ref(QR_KEY).set(window.qrImage).then(showSaved);
 
     // Tải dữ liệu ban đầu
     db.ref(STORE_KEY).once('value', (s) => { if(s.exists()) window.S = Object.assign({}, FALLBACK, s.val()); render(); });
     db.ref(PHOTO_KEY).once('value', (s) => { window.photos = s.val() || []; if(typeof renderPhotoAdminList === 'function') renderPhotoAdminList(); });
     db.ref(SONG_KEY).once('value', (s) => { window.songs = s.val() || []; if(typeof renderSongAdminList === 'function') renderSongAdminList(); });
+    db.ref(QR_KEY).once('value', (s) => { window.qrImage = s.val() || null; if(typeof renderQrAdminPreview === 'function') renderQrAdminPreview(); });
 
     /* ══════════════════════════════════════
        3. TẤT CẢ CÁC HÀM UI (Dán các hàm bạn đã gửi vào đây)
@@ -971,13 +1040,29 @@ function deleteSong(idx) {
 ══════════════════════════════════════ */
 document.getElementById('photo-upload').addEventListener('change', handlePhotoUpload);
 
+// Ảnh có thể là chuỗi (định dạng cũ) hoặc object {orig, cropped, scale, left, top} (định dạng mới có cắt khung)
+function getPhotoSrc(p) {
+  if (!p) return '';
+  if (typeof p === 'string') return p;
+  return p.cropped || p.orig || '';
+}
+function getPhotoOrig(p) {
+  if (!p) return '';
+  return typeof p === 'string' ? p : (p.orig || p.cropped || '');
+}
+
 function handlePhotoUpload(e) {
-  var files=Array.from(e.target.files), loaded=0;
-  files.forEach(function(file){
+  var files=Array.from(e.target.files);
+  if(!files.length) return;
+  var results=new Array(files.length), loaded=0;
+  files.forEach(function(file,i){
     var reader=new FileReader();
     reader.onload=function(ev){
-      photos.push(ev.target.result); loaded++;
-      if(loaded===files.length){ savePhotos(); updatePhotoBadge(); playPop('success'); renderPhotoAdminList(); }
+      results[i]=ev.target.result; loaded++;
+      if(loaded===files.length){
+        results.forEach(function(src){ cropQueue.push({origSrc:src, isEdit:false, editIndex:null, transform:null}); });
+        advanceCropQueue();
+      }
     };
     reader.readAsDataURL(file);
   });
@@ -990,12 +1075,155 @@ function renderPhotoAdminList() {
   photos.forEach(function(p,i){
     var row=document.createElement('div');
     row.className='song-row';
-    row.innerHTML='<img src="'+p+'" style="width:36px;height:36px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span>Ảnh '+(i+1)+'</span><button class="song-del">🗑</button>';
+    row.innerHTML='<img src="'+getPhotoSrc(p)+'" style="width:36px;height:36px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span>Ảnh '+(i+1)+'</span><button class="photo-edit-btn" title="Chỉnh sửa khung ảnh">✂️</button><button class="song-del">🗑</button>';
+    row.querySelector('.photo-edit-btn').addEventListener('click', function(){ playPop(); editPhoto(i); });
     row.querySelector('.song-del').addEventListener('click', function(){ deletePhoto(i); });
     list.appendChild(row);
   });
 }
 function deletePhoto(idx) { playPop(); photos.splice(idx,1); savePhotos(); updatePhotoBadge(); renderPhotoAdminList(); }
+function editPhoto(idx) {
+  var p = photos[idx];
+  var origSrc = getPhotoOrig(p);
+  var transform = (p && typeof p === 'object' && typeof p.scale === 'number') ? {scale:p.scale, left:p.left, top:p.top} : null;
+  cropQueue = [];
+  openCropperFor({origSrc:origSrc, isEdit:true, editIndex:idx, transform:transform});
+}
+
+/* ══════════════════════════════════════
+   CROP - khung ảnh cố định tỉ lệ 40:60
+══════════════════════════════════════ */
+var cropQueue = [];
+var cropCurrent = null;
+var cropSourceImg = null;
+var cropNatW = 0, cropNatH = 0;
+var cropCoverScale = 1, cropScale = 1, cropLeft = 0, cropTop = 0;
+var CROP_FRAME_W = 220, CROP_FRAME_H = 330;
+var CROP_OUT_W = 600, CROP_OUT_H = 900;
+var CROP_MAX_ZOOM_MULT = 3;
+var cropDragging = false, cropDragSX = 0, cropDragSY = 0, cropDragSL = 0, cropDragST = 0;
+
+var cropStageEl = document.getElementById('cropStage');
+var cropImgEl = document.getElementById('cropImg');
+var cropZoomEl = document.getElementById('cropZoom');
+
+function advanceCropQueue() {
+  if (cropQueue.length) openCropperFor(cropQueue.shift());
+  else finishCropSession();
+}
+function finishCropSession() {
+  document.getElementById('crop-modal').classList.remove('open');
+  savePhotos(); updatePhotoBadge(); playPop('success'); renderPhotoAdminList();
+}
+
+function openCropperFor(item) {
+  cropCurrent = item;
+  document.getElementById('cropProgress').textContent = item.isEdit
+    ? 'Chỉnh sửa ảnh'
+    : (cropQueue.length ? 'Ảnh còn lại: '+(cropQueue.length+1) : 'Ảnh cuối cùng');
+  document.getElementById('crop-modal').classList.add('open');
+  cropSourceImg = new Image();
+  cropSourceImg.onload = function() {
+    cropNatW = cropSourceImg.naturalWidth; cropNatH = cropSourceImg.naturalHeight;
+    cropCoverScale = Math.max(CROP_FRAME_W/cropNatW, CROP_FRAME_H/cropNatH);
+    if (item.transform) {
+      cropScale = Math.max(item.transform.scale, cropCoverScale);
+      cropLeft = item.transform.left; cropTop = item.transform.top;
+    } else {
+      cropScale = cropCoverScale;
+      cropLeft = (CROP_FRAME_W - cropNatW*cropScale)/2;
+      cropTop  = (CROP_FRAME_H - cropNatH*cropScale)/2;
+    }
+    clampCrop();
+    cropImgEl.src = item.origSrc;
+    updateCropImgStyle();
+    var zoomPct = Math.round(((cropScale/cropCoverScale)-1)/(CROP_MAX_ZOOM_MULT-1)*100);
+    cropZoomEl.value = Math.min(100, Math.max(0, zoomPct));
+  };
+  cropSourceImg.src = item.origSrc;
+}
+function clampCrop() {
+  var renderW = cropNatW*cropScale, renderH = cropNatH*cropScale;
+  cropLeft = Math.min(0, Math.max(CROP_FRAME_W-renderW, cropLeft));
+  cropTop  = Math.min(0, Math.max(CROP_FRAME_H-renderH, cropTop));
+}
+function updateCropImgStyle() {
+  cropImgEl.style.width = (cropNatW*cropScale)+'px';
+  cropImgEl.style.height = (cropNatH*cropScale)+'px';
+  cropImgEl.style.left = cropLeft+'px';
+  cropImgEl.style.top = cropTop+'px';
+}
+cropZoomEl.addEventListener('input', function() {
+  var pct = parseFloat(this.value);
+  var newScale = cropCoverScale*(1+(pct/100)*(CROP_MAX_ZOOM_MULT-1));
+  var fx = (CROP_FRAME_W/2 - cropLeft)/cropScale, fy = (CROP_FRAME_H/2 - cropTop)/cropScale;
+  cropScale = newScale;
+  cropLeft = CROP_FRAME_W/2 - fx*cropScale;
+  cropTop  = CROP_FRAME_H/2 - fy*cropScale;
+  clampCrop(); updateCropImgStyle();
+});
+function cropPointerDown(clientX, clientY) {
+  cropDragging = true; cropDragSX = clientX; cropDragSY = clientY; cropDragSL = cropLeft; cropDragST = cropTop;
+}
+function cropPointerMove(clientX, clientY) {
+  if (!cropDragging) return;
+  cropLeft = cropDragSL + (clientX-cropDragSX);
+  cropTop  = cropDragST + (clientY-cropDragSY);
+  clampCrop(); updateCropImgStyle();
+}
+function cropPointerUp() { cropDragging = false; }
+cropStageEl.addEventListener('mousedown', function(e){ cropPointerDown(e.clientX, e.clientY); });
+document.addEventListener('mousemove', function(e){ cropPointerMove(e.clientX, e.clientY); });
+document.addEventListener('mouseup', cropPointerUp);
+cropStageEl.addEventListener('touchstart', function(e){ var t=e.touches[0]; cropPointerDown(t.clientX, t.clientY); }, {passive:true});
+cropStageEl.addEventListener('touchmove', function(e){ var t=e.touches[0]; cropPointerMove(t.clientX, t.clientY); e.preventDefault(); }, {passive:false});
+cropStageEl.addEventListener('touchend', cropPointerUp);
+
+document.getElementById('cropConfirmBtn').addEventListener('click', function() {
+  playPop();
+  var canvas = document.createElement('canvas');
+  canvas.width = CROP_OUT_W; canvas.height = CROP_OUT_H;
+  var ctx = canvas.getContext('2d');
+  var factor = CROP_OUT_W/CROP_FRAME_W;
+  ctx.drawImage(cropSourceImg, cropLeft*factor, cropTop*factor, cropNatW*cropScale*factor, cropNatH*cropScale*factor);
+  var dataURL = canvas.toDataURL('image/jpeg', 0.87);
+  var result = {orig: cropCurrent.origSrc, cropped: dataURL, scale: cropScale, left: cropLeft, top: cropTop};
+  if (cropCurrent.isEdit) photos[cropCurrent.editIndex] = result;
+  else photos.push(result);
+  advanceCropQueue();
+});
+document.getElementById('cropCancelBtn').addEventListener('click', function() {
+  playPop();
+  advanceCropQueue();
+});
+
+/* ══════════════════════════════════════
+   ẢNH QR BẤT NGỜ
+══════════════════════════════════════ */
+document.getElementById('qr-upload').addEventListener('change', handleQrUpload);
+function handleQrUpload(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    qrImage = ev.target.result;
+    saveQr(); playPop('success'); renderQrAdminPreview();
+  };
+  reader.readAsDataURL(file);
+  e.target.value='';
+}
+function deleteQr() { playPop(); qrImage=null; saveQr(); renderQrAdminPreview(); }
+function renderQrAdminPreview() {
+  var wrap = document.getElementById('qr-admin-preview-wrap');
+  if (!wrap) return;
+  wrap.innerHTML='';
+  if (!qrImage) return;
+  var row = document.createElement('div');
+  row.className='qr-admin-preview';
+  row.innerHTML='<img src="'+qrImage+'"><span>Ảnh QR hiện tại</span><button class="song-del">🗑</button>';
+  row.querySelector('.song-del').addEventListener('click', deleteQr);
+  wrap.appendChild(row);
+}
 
 /* ══════════════════════════════════════
    ORBITAL PHOTO VIEW
@@ -1022,18 +1250,20 @@ function buildOrbital() {
   var W=wrap.offsetWidth||window.innerWidth, H=wrap.offsetHeight||window.innerHeight;
   var cx=W/2, cy=H/2, minWH=Math.min(W,H);
   var rings=n<=0?[0,0,0]:n===1?[1,0,0]:n<=6?[1,n-1,0]:[1,Math.min(n-1,6),Math.max(0,n-7)];
-  var rSize=[minWH*0.28,minWH*0.155,minWH*0.1];
-  var rRad=[0,minWH*0.27,minWH*0.44];
+  // Kích thước là CHIỀU RỘNG khung; chiều cao = rộng * 1.5 để giữ đúng tỉ lệ 40:60 (2:3) của ảnh đã cắt
+  var rWidth=[minWH*0.20,minWH*0.115,minWH*0.075];
+  var rRad=[0,minWH*0.30,minWH*0.48];
   var idx=0;
   rings.forEach(function(count,ri){
     for(var i=0;i<count;i++){
       var angle=ri===0?0:(2*Math.PI/count)*i-Math.PI/2;
-      var x=cx+rRad[ri]*Math.cos(angle), y=cy+rRad[ri]*Math.sin(angle), sz=rSize[ri];
+      var x=cx+rRad[ri]*Math.cos(angle), y=cy+rRad[ri]*Math.sin(angle);
+      var w=rWidth[ri], h=w*1.5;
       var el=document.createElement('div');
       el.className='orbital-photo'+(ri===0?' center-photo':'');
-      el.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(x-sz/2)+'px;top:'+(y-sz/2)+'px;z-index:'+(ri===0?50:30-ri*5)+';';
+      el.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(x-w/2)+'px;top:'+(y-h/2)+'px;z-index:'+(ri===0?50:30-ri*5)+';';
       if(use){
-        var img=document.createElement('img'); img.src=items[idx]; img.alt='';
+        var img=document.createElement('img'); img.src=getPhotoSrc(items[idx]); img.alt='';
         el.appendChild(img);
         (function(ci){ el.addEventListener('click',function(){ playPop(); openFullscreen(ci); }); })(idx);
       } else {
@@ -1042,7 +1272,7 @@ function buildOrbital() {
         el.appendChild(ph);
       }
       wrap.appendChild(el);
-      orbitalItems.push({el:el,x:x,y:y,baseSize:sz,ri:ri});
+      orbitalItems.push({el:el,x:x,y:y,baseW:w,baseH:h,ri:ri});
       idx++;
     }
   });
@@ -1113,7 +1343,7 @@ function openFullscreen(idx) {
 function closeFullscreen() { document.getElementById('photo-fullscreen').classList.remove('open'); }
 function fsNav(dir) { fsIndex=(fsIndex+dir+photos.length)%photos.length; updateFS(); }
 function updateFS() {
-  document.getElementById('fs-img').src=photos[fsIndex];
+  document.getElementById('fs-img').src=getPhotoSrc(photos[fsIndex]);
   document.getElementById('fsCounter').textContent=(fsIndex+1)+' / '+photos.length;
 }
 
@@ -1127,6 +1357,13 @@ function handleReveal(e) {
   msg.textContent=S.surprise; msg.classList.add('show');
   document.getElementById('revealBtn').textContent='💖 Anh Yêu Em Mãi Mãi 💖';
   for(var i=0;i<6;i++) setTimeout(function(){ sparkle(Math.random()*window.innerWidth,Math.random()*window.innerHeight*0.7,6); },i*100);
+  if (qrImage) {
+    document.getElementById('qrSurpriseImg').src = qrImage;
+    setTimeout(function(){
+      document.getElementById('qrSurpriseBox').classList.add('show');
+      sparkle(window.innerWidth/2, window.innerHeight*0.75, 8);
+    }, 450);
+  }
 }
 
 /* ══════════════════════════════════════
@@ -1218,7 +1455,7 @@ function loadAdminForm() {
   S.reasons.forEach(function(r){ addRow('a-reasons','Lý do...',r); });
   var pw=document.getElementById('a-promises'); pw.innerHTML='';
   S.promises.forEach(function(p){ addRow('a-promises','Lời hứa...',p); });
-  renderPhotoAdminList(); renderSongAdminList();
+  renderPhotoAdminList(); renderSongAdminList(); renderQrAdminPreview();
 }
 function addRow(id,ph,val) {
   val=val||'';
@@ -1254,6 +1491,7 @@ function saveAdmin() {
 
   document.getElementById('revealBtn').textContent='✨ Mở Điều Bí Mật ✨';
   document.getElementById('surpriseText').classList.remove('show');
+  document.getElementById('qrSurpriseBox').classList.remove('show');
   toggleAdmin();
   for(var i=0;i<5;i++) setTimeout(function(){ sparkle(Math.random()*window.innerWidth,Math.random()*window.innerHeight*0.7,5); },i*80);
 }
